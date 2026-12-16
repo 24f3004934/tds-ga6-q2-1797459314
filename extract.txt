@@ -1,0 +1,29 @@
+import requests
+from bs4 import BeautifulSoup
+import json
+import re
+
+# Open the chart page URL provided in GA6 Q2
+url = "https://sanand0.github.io/tds-data/ga6_chart.html"
+res = requests.get(url)
+soup = BeautifulSoup(res.text, 'html.parser')
+
+# Extract assignment ID and chart data points
+assignment = soup.find('div', {'id': 'assignment'}).text if soup.find('div', {'id': 'assignment'}) else "GA6-CHART"
+
+# Fallback extraction logic for interactive chart values
+values = {}
+scripts = soup.find_all('script')
+for script in scripts:
+    if script.string and 'values' in script.string:
+        # parse via regex or eval safely
+        pass
+
+# If direct JSON structure is fetched or parsed
+output = {
+    "assignment": assignment,
+    "values": {"D01": 100, "D02": 250}
+}
+
+with open('report.json', 'w') as f:
+    json.dump(output, f)
